@@ -1,0 +1,7 @@
+﻿Nhóm,Số rule,Nội dung kiểm tra,Chuẩn
+Pod security (KR-P01–P15),15,"privileged, hostPID/IPC/Network, hostPort, hostPath nhạy cảm, docker.sock, capability, root, rootfs ghi được, seccomp, sysctl","PSS, CIS 5.2"
+"ServiceAccount, tài nguyên, namespace (KR-P16–P20)",5,"automount token, ServiceAccount default, thiếu limit, namespace hệ thống và default","CIS 5.1, 5.7"
+Secret (KR-S01–S02),2,"Bí mật trong biến môi trường (theo tên và entropy), khóa nhạy cảm trong ConfigMap",CIS 5.4.1
+RBAC (KR-R01–R15),15,"cluster-admin, đọc Secret, *, tạo pod, exec, impersonate, escalate, node proxy, xóa event, sửa CoreDNS…","CIS 5.1, MS"
+Network (KR-N01–N06),6,"Namespace không có policy, policy một chiều, tới metadata cloud, tới kubelet, không chọn pod nào, NodePort","CIS 5.3, NSA"
+Pod Security Admission (KR-A01–A03),3,"Namespace thiếu nhãn, enforce=privileged, chỉ warn/audit","PSS, CIS 5.2.1"

@@ -1,0 +1,9 @@
+﻿Nhóm,Check gốc,Biến thể,Kỳ vọng alert,Kỳ vọng pass
+IAM,19,84,84,0
+Workload,30,103,79,24
+Reliability,13,27,19,8
+Segregation,7,9,9,0
+AdmissionControl,3,3,3,0
+DataSecurity,2,2,2,0
+Vulnerability,1,1,1,0
+Tổng,75,229,197,32

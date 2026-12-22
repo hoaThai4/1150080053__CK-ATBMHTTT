@@ -1,0 +1,12 @@
+﻿Công cụ,alert,pass,khác
+checkov,97,0,0
+kics,416,0,0
+kube-score,728,2.803,0
+kubelinter,1.118,0,0
+kubescape,632,3.798,0
+kubesec,322,0,310
+polaris,741,3.365,0
+snyk,195,0,0
+terrascan,88,0,0
+trivy,484,0,0
+Tổng,4.821,9.966,310

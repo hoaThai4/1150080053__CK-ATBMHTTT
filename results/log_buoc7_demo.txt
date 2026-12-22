@@ -1,0 +1,40 @@
+==============================================================================
+  BƯỚC 7 – DEMO: quét data/raw/goat/scenarios/system-monitor/deployment.yaml
+==============================================================================
+3 đối tượng, 15 finding
++--------+--------+----------------------------------------------------+------------------------------+------------------------------------------+-----------+
+| Mức    | Rule   | Vấn đề                                             | Đối tượng                    | Đường dẫn YAML                           | Chuẩn     |
++--------+--------+----------------------------------------------------+------------------------------+------------------------------------------+-----------+
+| HIGH   | KR-P01 | Container chạy privileged                          | Deployment/system-monitor-d… | …containers[].securityContext.privileged | CIS 5.2.2 |
+| HIGH   | KR-P03 | Dùng chung PID namespace với host                  | Deployment/system-monitor-d… | .spec.hostPID                            | CIS 5.2.3 |
+| HIGH   | KR-P04 | Dùng chung IPC namespace với host                  | Deployment/system-monitor-d… | .spec.hostIPC                            | CIS 5.2.4 |
+| HIGH   | KR-P07 | Mount thư mục nhạy cảm của host (hostPath)         | Deployment/system-monitor-d… | .spec.volumes[].hostPath.path            | MS-M9013  |
+| MEDIUM | KR-N01 | Namespace có workload nhưng không có NetworkPolicy | Deployment/system-monitor-d… | .metadata.name                           | CIS 5.3.2 |
+| MEDIUM | KR-P02 | allowPrivilegeEscalation không đặt false           | Deployment/system-monitor-d… | …ecurityContext.allowPrivilegeEscalation | CIS 5.2.6 |
+| MEDIUM | KR-P12 | Có thể chạy với quyền root                         | Deployment/system-monitor-d… | .spec.securityContext.runAsNonRoot       | CIS 5.2.7 |
+| MEDIUM | KR-P14 | Không có seccomp profile                           | Deployment/system-monitor-d… | .spec.securityContext.seccompProfile     | CIS 5.7.2 |
+| LOW    | KR-P11 | Không drop ALL capabilities                        | Deployment/system-monitor-d… | …ers[].securityContext.capabilities.drop | CIS 5.2.9 |
+| LOW    | KR-P13 | Root filesystem ghi được                           | Deployment/system-monitor-d… | ….securityContext.readOnlyRootFilesystem | CIS 5.7.3 |
+| LOW    | KR-P16 | Tự động mount token ServiceAccount                 | Deployment/system-monitor-d… | .spec.automountServiceAccountToken       | CIS 5.1.6 |
+| LOW    | KR-P17 | Pod dùng ServiceAccount default                    | Deployment/system-monitor-d… | .spec.serviceAccountName                 | CIS 5.1.5 |
+| LOW    | KR-P20 | Tài nguyên đặt trong namespace default             | Secret/goatvault             | .metadata.namespace                      | CIS 5.7.4 |
+| LOW    | KR-P20 | Tài nguyên đặt trong namespace default             | Deployment/system-monitor-d… | .metadata.namespace                      | CIS 5.7.4 |
+| LOW    | KR-P20 | Tài nguyên đặt trong namespace default             | Service/system-monitor-serv… | .metadata.namespace                      | CIS 5.7.4 |
++--------+--------+----------------------------------------------------+------------------------------+------------------------------------------+-----------+
+Admission Secret/goatvault                       webhook KubeRules-J: CHO PHÉP  | PSA baseline: CHO PHÉP
+Admission Deployment/system-monitor-deployment   webhook KubeRules-J: TỪ CHỐI   | PSA baseline: TỪ CHỐI
+Admission Service/system-monitor-service         webhook KubeRules-J: CHO PHÉP  | PSA baseline: CHO PHÉP
+
+Tự sửa Deployment/system-monitor-deployment:
+  • xóa hostPID
+  • xóa hostIPC
+  • runAsNonRoot: true
+  • seccompProfile: RuntimeDefault
+  • automountServiceAccountToken: false
+  • containers: privileged false
+  • container: allowPrivilegeEscalation false, drop ALL, readOnlyRootFilesystem
+  Lỗi tự sửa được: 9 → 0; lỗi mới sinh: 0; còn lại cần người sửa: [KR-P07 Mount thư mục nhạy cảm của host (hostPath)]
+  Admission sau sửa: TỪ CHỐI – 1 lý do HIGH cần người sửa
+
+Bản đã sửa: results/demo_fixed.yaml
+Chạy với file khác: buoc7_demo.bat duong\dan\file.yaml

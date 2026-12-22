@@ -1,0 +1,9 @@
+﻿Chỉ số,Cách đo,Trả lời
+"F1, coverage","Bộ chấm Kalm trên 75 check gốc, phân theo 7 nhóm",RQ1–RQ3
+Tỉ lệ cảnh báo đúng,Cảnh báo khớp biến thể alert / tổng cảnh báo phát ra,RQ1–RQ3
+Ma trận nhầm lẫn,Giữ/bỏ của mô hình so với nhãn trên 4.821 cảnh báo,RQ3
+Độ ổn định,Trung bình ± độ lệch chuẩn qua 3 seed,RQ3
+Kiểm định,"Bootstrap 5.000 lần theo check gốc, McNemar chính xác","RQ2, RQ3"
+Recall trên Goat,Số lỗ hổng có chủ đích được phát hiện / 29,RQ2
+Tỉ lệ chặn,"Số file bị từ chối theo nhóm High/Critical, Low/Medium, an toàn",RQ4
+"Chặn nhầm, độ trễ","Số file an toàn bị từ chối; độ trễ p50, p95 của webhook",RQ4

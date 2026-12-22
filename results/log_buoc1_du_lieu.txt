@@ -1,0 +1,45 @@
+===========================================================================
+  BƯỚC 1 – DỮ LIỆU: Kalm Benchmark + kết quả 10 scanner + Kubernetes Goat
+===========================================================================
+Toàn vẹn: 263 file khớp SHA-256, 0 lỗi (manifest: data/MANIFEST.sha256)
+
+Kalm Benchmark (dynatrace-oss/Kalm-Benchmark, commit a35077f, Apache-2.0):
+  241 file manifest → 445 đối tượng Kubernetes
++------------------+-----------+----------+---------------+--------------+
+| Nhóm             | Check gốc | Biến thể | Kỳ vọng alert | Kỳ vọng pass |
++------------------+-----------+----------+---------------+--------------+
+| AdmissionControl |         3 |        3 |             3 |            0 |
+| DataSecurity     |         2 |        2 |             2 |            0 |
+| IAM              |        19 |       84 |            84 |            0 |
+| Reliability      |        13 |       27 |            19 |            8 |
+| Segregation      |         7 |        9 |             9 |            0 |
+| Vulnerability    |         1 |        1 |             1 |            0 |
+| Workload         |        30 |      103 |            79 |           24 |
+| TỔNG             |        75 |      229 |           197 |           32 |
++------------------+-----------+----------+---------------+--------------+
+  Mức nghiêm trọng chuyên gia (CCSS) trên đối tượng: {Critical=40, High=144, Low=26, Medium=228}
+  Loại tài nguyên: {ClusterRole=47, ClusterRoleBinding=4, ConfigMap=1, Deployment=134, LimitRange=7, Namespace=20, NetworkPolicy=9, Pod=1, PriorityClass=1, ResourceQuota=2, Role=57, RoleBinding=20, ServiceAccount=142}
+
+Kết quả 10 scanner do tác giả Kalm chạy (lưu trong data/kalm.db của repo, xuất ra CSV):
++------------+-------------------+-------+------+------+
+| Scanner    | Phiên bản công bố | alert | pass | khác |
++------------+-------------------+-------+------+------+
+| checkov    |           3.2.487 |    97 |    0 |    0 |
+| kics       |            2.1.14 |   416 |    0 |    0 |
+| kube-score |            1.20.0 |   728 | 2803 |    0 |
+| kubelinter |             0.7.6 |  1118 |    0 |    0 |
+| kubescape  |            3.0.42 |   632 | 3798 |    0 |
+| kubesec    |            2.12.0 |   322 |    0 |  310 |
+| polaris    |            10.1.1 |   741 | 3365 |    0 |
+| snyk       |          1.1297.0 |   195 |    0 |    0 |
+| terrascan  |            1.19.9 |    88 |    0 |    0 |
+| trivy      |            0.68.2 |   484 |    0 |    0 |
++------------+-------------------+-------+------+------+
+  Tổng 15097 dòng, 4821 cảnh báo
+
+Kubernetes Goat (madhuakula/kubernetes-goat, commit 723a0db, MIT):
+  16 file YAML thuần (bỏ Helm template), 35 đối tượng; 29 nhãn lỗ hổng có chủ đích ở 10 kịch bản
+  Nhãn theo loại: {CAP_ADD=1, CLUSTER_ADMIN_BINDING=1, DOCKER_SOCKET=3, HOSTPATH_SENSITIVE=5, HOST_IPC=2, HOST_NETWORK=1, HOST_PID=4, NODEPORT_EXPOSED=1, NO_NETWORK_POLICY=1, NO_RESOURCE_LIMITS=1, PRIVILEGED=4, PRIV_ESCALATION=1, RBAC_SECRETS_READ=1, RBAC_WILDCARD=2, RUN_AS_ROOT=1}
+
+Rò rỉ: Kalm dùng làm tập so sánh; nhóm chia fold theo CHECK GỐC (mọi biến thể một check ở cùng fold).
+Goat là tập kiểm tra ngoài, không dùng khi xây rule hay huấn luyện.

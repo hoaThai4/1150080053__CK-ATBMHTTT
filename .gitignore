@@ -1,0 +1,15 @@
+# Biên dịch
+out/
+*.class
+# IDE, công cụ
+.idea/
+.vscode/
+.github/modernize/
+# Hệ điều hành, file tạm Office
+Thumbs.db
+.DS_Store
+~$*
+# Bí mật
+.env
+*.pem
+*.key

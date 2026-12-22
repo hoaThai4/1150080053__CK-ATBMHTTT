@@ -1,0 +1,6 @@
+﻿Hướng tiếp cận,Ưu điểm,Hạn chế
+Công cụ quét tĩnh đơn lẻ,"Nhanh, dễ đưa vào CI","Mỗi công cụ phủ một phần, nhiều cảnh báo nhiễu"
+Gộp thô nhiều công cụ,Độ phủ cao hơn,"Số cảnh báo tăng rất nhanh, khó phân loại"
+Pod Security Admission,Có sẵn trong Kubernetes,"Chỉ xét pod, bỏ qua RBAC, mạng, bí mật"
+"Policy engine (OPA, Kyverno)","Chặn được lúc admission, linh hoạt",Phải tự viết và bảo trì chính sách
+Đề tài này,"Rule có phân tích đồ thị, mô hình chọn cảnh báo, webhook và tự sửa","Dữ liệu benchmark tổng hợp, chưa chạy trên cụm thật"

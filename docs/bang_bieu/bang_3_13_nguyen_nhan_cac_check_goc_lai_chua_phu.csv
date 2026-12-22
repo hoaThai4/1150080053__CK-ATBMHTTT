@@ -1,0 +1,4 @@
+﻿Nguyên nhân,Số check,Các check
+Mô hình gộp loại bỏ dù có công cụ phủ,9,"NP-001, POD-045, REL-003, REL-004, RES-005, RES-006, RES-007, RES-009, WL-001"
+Không công cụ nào cảnh báo,4,"POD-012, POD-013, POD-024, RBAC-004"
+Có cảnh báo trên đối tượng nhưng sai đường dẫn,3,"NP-003, RBAC-016, RES-008"

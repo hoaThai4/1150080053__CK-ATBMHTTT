@@ -1,0 +1,8 @@
+﻿Check gốc,Rule,Nội dung phát hiện,Đối tượng
+PSA-001,KR-A01,Namespace không có nhãn pod-security.kubernetes.io/enforce,Namespace
+PSA-002,KR-A02,Namespace đặt mức enforce là privileged,Namespace
+PSA-003,KR-A03,"Namespace chỉ đặt warn hoặc audit, không enforce",Namespace
+NP-002,KR-N02,NetworkPolicy chỉ chặn một chiều (chỉ ingress hoặc chỉ egress),NetworkPolicy
+NP-004,KR-N04,NetworkPolicy cho phép egress tới cổng 10250 của kubelet,NetworkPolicy
+RBAC-014,KR-R10,"Role hoặc ClusterRole được quyền xóa event, có thể dùng để xóa dấu vết","Role, ClusterRole"
+RBAC-017,KR-R15,Một chủ thể được gán từ 4 binding trở lên,RoleBinding

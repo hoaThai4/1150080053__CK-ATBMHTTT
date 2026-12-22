@@ -1,0 +1,6 @@
+﻿Nhóm,Số kiểm thử,Nội dung tiêu biểu
+"YAML, JSON",12,"Nhiều document, block scalar, khứ hồi ghi rồi đọc, đọc đủ 241 file Kalm và 16 file Goat, báo lỗi cú pháp"
+Bộ chấm Kalm,6,"So khớp đường dẫn, khớp bản tham chiếu Python, tập rỗng, sai đường dẫn không được tính"
+KubeRules-J,13,"Pod an toàn không có phát hiện, privileged, capability, RBAC, NetworkPolicy, đồ thị, PSA, Goat 29/29"
+Mô hình gộp,4,"Chia fold theo nhóm, nhãn 542/4.821, target encoding chỉ dùng train, AUC > 0,8"
+Admission và sửa lỗi,5,"Từ chối pod privileged, uid khớp, lỗi 400, tự sửa không sinh lỗi mới, không sửa bản gốc, SHA-256"

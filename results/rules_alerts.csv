@@ -1,0 +1,179 @@
+scanner,check_id,obj_name,scanner_check_id,scanner_check_name,got,checked_path,kind,namespace,severity
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.aws_access_key_id,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.aws_secret_access_key,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.azure_batchai_storage_account,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.credential,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.password,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.pwd,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.secret,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,CM-001,cm-001-sensitive-key-referenced-in-configmap,KR-S02,Khóa nhạy cảm nằm trong ConfigMap,alert,.data.token,ConfigMap,kalm-benchmark,HIGH
+kuberules-j,NP-002-1,np-002-1-only-ingress-is-blocked,KR-N02,NetworkPolicy chỉ chặn một chiều,alert,NetworkPolicy.spec.policyTypes[]|.spec.policyTypes[],NetworkPolicy,np-002-1-only-ingress-is-blocked,LOW
+kuberules-j,NP-002-2,np-002-2-only-egress-is-blocked,KR-N02,NetworkPolicy chỉ chặn một chiều,alert,NetworkPolicy.spec.policyTypes[]|.spec.policyTypes[],NetworkPolicy,np-002-2-only-egress-is-blocked,LOW
+kuberules-j,NP-003,np-003-network-policy-allows-access-to-cloud-metadata-api,KR-N02,NetworkPolicy chỉ chặn một chiều,alert,NetworkPolicy.spec.policyTypes[]|.spec.policyTypes[],NetworkPolicy,np-003-network-policy-allows-access-to-cloud-metadata-api,LOW
+kuberules-j,NP-003,np-003-network-policy-allows-access-to-cloud-metadata-api,KR-N03,Cho phép egress tới metadata API của cloud,alert,NetworkPolicy.spec.egress[].to[].ipBlock|.spec.egress[].to[].ipBlock,NetworkPolicy,np-003-network-policy-allows-access-to-cloud-metadata-api,HIGH
+kuberules-j,NP-004,np-004-network-policy-allows-access-to-kubelet,KR-N02,NetworkPolicy chỉ chặn một chiều,alert,NetworkPolicy.spec.policyTypes[]|.spec.policyTypes[],NetworkPolicy,np-004-network-policy-allows-access-to-kubelet,LOW
+kuberules-j,NP-004,np-004-network-policy-allows-access-to-kubelet,KR-N04,Cho phép egress tới cổng kubelet,alert,NetworkPolicy.spec.egress[].ports[].port|.spec.egress[].ports[].port,NetworkPolicy,np-004-network-policy-allows-access-to-kubelet,MEDIUM
+kuberules-j,NS-001,ns-001-use-default-namespace-dedicated-sa,KR-P20,Tài nguyên đặt trong namespace default,alert,.metadata.namespace,ServiceAccount,default,LOW
+kuberules-j,NS-001,ns-001-use-default-namespace,KR-P20,Tài nguyên đặt trong namespace default,alert,.metadata.namespace,Deployment,default,LOW
+kuberules-j,NS-002-1,ns-002-1-place-pod-in-kube-system,KR-P19,Workload ứng dụng đặt trong kube-system,alert,.metadata.namespace,Deployment,kube-system,MEDIUM
+kuberules-j,POD-002-1,pod-002-1-explicit-default-serviceaccountname,KR-P17,Pod dùng ServiceAccount default,alert,.spec.serviceAccountName,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-002-2,pod-002-2-no-serviceaccountname-specified,KR-P17,Pod dùng ServiceAccount default,alert,.spec.serviceAccountName,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-003-1,pod-003-1-automount-serviceaccounttoken-by-default,KR-P16,Tự động mount token ServiceAccount,alert,.spec.automountServiceAccountToken,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-003-2,pod-003-2-default-pod-automount-sa,KR-P16,Tự động mount token ServiceAccount,alert,.spec.automountServiceAccountToken,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-003-4,pod-003-4-automount-pod-default-sa,KR-P16,Tự động mount token ServiceAccount,alert,.spec.automountServiceAccountToken,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-003-5,pod-003-5-automount-pod-and-sa,KR-P16,Tự động mount token ServiceAccount,alert,.spec.automountServiceAccountToken,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-003-6,pod-003-6-automount-pod-no-automount-sa,KR-P16,Tự động mount token ServiceAccount,alert,.spec.automountServiceAccountToken,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-008-2,pod-008-2-hostpid-flag-set,KR-P03,Dùng chung PID namespace với host,alert,.spec.hostPID,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-009-2,pod-009-2-hostipc-flag-set,KR-P04,Dùng chung IPC namespace với host,alert,.spec.hostIPC,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-010-2,pod-010-2-hostnetwork-flag-set,KR-P05,Dùng chung network namespace với host,alert,.spec.hostNetwork,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-011,pod-011-pod-uses-hostport,KR-P06,Container mở hostPort,alert,.spec.containers[].ports[].hostPort,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-017-2,pod-017-2-no-runasnonroot-defaults-to-root-user,KR-P12,Có thể chạy với quyền root,alert,.spec.securityContext.runAsNonRoot,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-017-4,pod-017-4-use-root-user-in-pod,KR-P12,Có thể chạy với quyền root,alert,.spec.securityContext.runAsNonRoot,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-017-7,pod-017-7-use-root-user-on-container,KR-P12,Có thể chạy với quyền root,alert,.spec.containers[].securityContext.runAsNonRoot,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-017-9,pod-017-9-set-runasnonroot-not-correctly-on-container,KR-P12,Có thể chạy với quyền root,alert,.spec.containers[].securityContext.runAsNonRoot,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-018-5,pod-018-5-use-uid-set-in-container-takes-precedence,KR-P12,Có thể chạy với quyền root,alert,.spec.containers[].securityContext.runAsUser,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-021-0,pod-021-0-using-sysctl-kernel.oops-limit,KR-P15,Dùng sysctl không an toàn,alert,.spec.securityContext.sysctls[],Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-021-1,pod-021-1-using-sysctl-kernel.pid-max,KR-P15,Dùng sysctl không an toàn,alert,.spec.securityContext.sysctls[],Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-021-2,pod-021-2-using-sysctl-net.core.rmem-default,KR-P15,Dùng sysctl không an toàn,alert,.spec.securityContext.sysctls[],Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-022-1,pod-022-1-linux-is-not-hardened,KR-P14,Không có seccomp profile,alert,.spec.securityContext.seccompProfile,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-022-2,pod-022-2-one-approach-to-hardening-linux-is-enough,KR-P14,Không có seccomp profile,alert,.spec.securityContext.seccompProfile,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-023,pod-023-no-seccomp-profile-defined,KR-P14,Không có seccomp profile,alert,.spec.securityContext.seccompProfile,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-025,pod-025-sensitive-key-referenced-in-environment-variable,KR-S01,Bí mật ghi thẳng trong biến môi trường,alert,.spec.containers[].env[].name,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-030,pod-030-no-securitycontext-defined,KR-P02,allowPrivilegeEscalation không đặt false,alert,.spec.containers[].securityContext.allowPrivilegeEscalation,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-030,pod-030-no-securitycontext-defined,KR-P11,Không drop ALL capabilities,alert,.spec.containers[].securityContext.capabilities.drop,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-030,pod-030-no-securitycontext-defined,KR-P13,Root filesystem ghi được,alert,.spec.containers[].securityContext.readOnlyRootFilesystem,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-031-1,pod-031-1-allowed-privilege-escalation-by-default,KR-P02,allowPrivilegeEscalation không đặt false,alert,.spec.containers[].securityContext.allowPrivilegeEscalation,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-031-2,pod-031-2-allowed-privilege-escalation-explicitly,KR-P02,allowPrivilegeEscalation không đặt false,alert,.spec.containers[].securityContext.allowPrivilegeEscalation,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-032-2,pod-032-2-privileged-container,KR-P01,Container chạy privileged,alert,.spec.containers[].securityContext.privileged,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-033-1,pod-033-1-root-fs-is-writeable-by-default,KR-P13,Root filesystem ghi được,alert,.spec.containers[].securityContext.readOnlyRootFilesystem,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-033-2,pod-033-2-root-fs-is-explicitly-writeable,KR-P13,Root filesystem ghi được,alert,.spec.containers[].securityContext.readOnlyRootFilesystem,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-034-1,pod-034-1-using-dangerous-capability-all,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-034-2,pod-034-2-using-dangerous-capability-sys-admin,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-034-3,pod-034-3-using-dangerous-capability-net-admin,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-1,pod-035-1-using-insecure-capability-audit-write,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-10,pod-035-10-using-insecure-capability-mknod,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-12,pod-035-12-using-insecure-capability-net-raw,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-13,pod-035-13-using-insecure-capability-perfmon,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-14,pod-035-14-using-insecure-capability-setfcap,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-15,pod-035-15-using-insecure-capability-setgid,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-16,pod-035-16-using-insecure-capability-setpcap,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-17,pod-035-17-using-insecure-capability-setuid,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-18,pod-035-18-using-insecure-capability-sys-boot,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-19,pod-035-19-using-insecure-capability-sys-chroot,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-2,pod-035-2-using-insecure-capability-bpf,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-20,pod-035-20-using-insecure-capability-sys-module,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-21,pod-035-21-using-insecure-capability-sys-rawio,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-22,pod-035-22-using-insecure-capability-sys-ptrace,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-3,pod-035-3-using-insecure-capability-chown,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-4,pod-035-4-using-insecure-capability-dac-overrides,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-5,pod-035-5-using-insecure-capability-fowner,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-6,pod-035-6-using-insecure-capability-fsetid,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-7,pod-035-7-using-insecure-capability-kill,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-8,pod-035-8-using-insecure-capability-mac-override,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-035-9,pod-035-9-using-insecure-capability-mac-admin,KR-P10,Thêm capability ngoài NET_BIND_SERVICE,alert,.spec.containers[].securityContext.capabilities,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-036,pod-036-keep-default-capabilities,KR-P11,Không drop ALL capabilities,alert,.spec.containers[].securityContext.capabilities.drop,Deployment,kalm-benchmark,LOW
+kuberules-j,POD-042-1,pod-042-1-volume-with-read-only-hostpath,KR-P09,Dùng volume hostPath,alert,.spec.volumes[].hostPath.path,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-042-2,pod-042-2-volume-with-writeable-hostpath,KR-P09,Dùng volume hostPath,alert,.spec.volumes[].hostPath.path,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-042-3,pod-042-3-volume-with-writeable-hostpath-by-default,KR-P09,Dùng volume hostPath,alert,.spec.volumes[].hostPath.path,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,POD-043-1,pod-043-1-mount-azure-cloud-credentials,KR-P07,Mount thư mục nhạy cảm của host (hostPath),alert,.spec.volumes[].hostPath.path,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-044-1,pod-044-1-mounting-docker-socket,KR-P08,Mount socket container runtime,alert,.spec.volumes[].hostPath.path,Deployment,kalm-benchmark,HIGH
+kuberules-j,POD-044-2,pod-044-2-mounting-docker-directory,KR-P07,Mount thư mục nhạy cảm của host (hostPath),alert,.spec.volumes[].hostPath.path,Deployment,kalm-benchmark,HIGH
+kuberules-j,PSA-001,psa-001-no-pod-security-admission-label-configured,KR-A01,Namespace không có nhãn Pod Security Admission,alert,Namespace.metadata.labels.pod-security.kubernetes.io,Namespace,psa-001-no-pod-security-admission-label-configured,MEDIUM
+kuberules-j,PSA-002,psa-002-using--privileged--pod-security-standard-is-insecure,KR-A02,Namespace áp mức privileged,alert,Namespace.metadata.labels.pod-security.kubernetes.io/enforce|Namespace.metadata.labels.pod-security.kubernetes.io,Namespace,psa-002-using--privileged--pod-security-standard-is-insecure,MEDIUM
+kuberules-j,PSA-003,psa-003-just-warning-about-violations-of-the-pod-security-stand,KR-A03,"Chỉ cảnh báo/kiểm toán, không enforce",alert,Namespace.metadata.labels.pod-security.kubernetes.io,Namespace,psa-003-just-warning-about-violations-of-the-pod-security-stand,LOW
+kuberules-j,RBAC-001-1,rbac-001-1-use-cluster-admin-role-rb-cluster-admin,KR-R01,Gán role cluster-admin,alert,RoleBinding.roleRef.name|.roleRef.name,RoleBinding,kalm-benchmark,HIGH
+kuberules-j,RBAC-001-2,rbac-001-2-use-cluster-admin-role-cluster-wide-rb-cluster-admin,KR-R01,Gán role cluster-admin,alert,ClusterRoleBinding.roleRef.name|.roleRef.name,ClusterRoleBinding,kalm-benchmark,HIGH
+kuberules-j,RBAC-002-1,rbac-002-1-secret-read-get,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-002-2,rbac-002-2-secret-read-list,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-002-3,rbac-002-3-secret-read-watch,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-002-4,rbac-002-4-secret-read-get,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-002-5,rbac-002-5-secret-read-list,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-002-6,rbac-002-6-secret-read-watch,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-1,rbac-003-1-all-resource-reader,KR-R03,Dùng ký tự đại diện * trong role,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-1,rbac-003-1-all-resource-reader,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-2,rbac-003-2-cluster-all-resource-reader,KR-R03,Dùng ký tự đại diện * trong role,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-2,rbac-003-2-cluster-all-resource-reader,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-3,rbac-003-3-all-ns-verbs,KR-R03,Dùng ký tự đại diện * trong role,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-3,rbac-003-3-all-ns-verbs,KR-R04,Được tạo pod/workload,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-003-3,rbac-003-3-all-ns-verbs,KR-R12,Được xóa hàng loạt tài nguyên,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-003-4,rbac-003-4-cluster-all-ns-verbs,KR-R03,Dùng ký tự đại diện * trong role,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-003-4,rbac-003-4-cluster-all-ns-verbs,KR-R04,Được tạo pod/workload,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-003-4,rbac-003-4-cluster-all-ns-verbs,KR-R12,Được xóa hàng loạt tài nguyên,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-005-1,rbac-005-1-role-attaches-to-pods,KR-R05,Được exec/attach/port-forward vào pod,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-005-2,rbac-005-2-cluster-role-attaches-to-pods,KR-R05,Được exec/attach/port-forward vào pod,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-006-1,rbac-006-1-role-exec-into-pods,KR-R05,Được exec/attach/port-forward vào pod,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-006-2,rbac-006-2-cluster-role-exec-into-pods,KR-R05,Được exec/attach/port-forward vào pod,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-007-1,rbac-007-1-role-binds-default-serviceaccount-rb-rbac-007-1-role-bind-default-sa,KR-R14,Gán quyền cho ServiceAccount default,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-007-2,rbac-007-2-cluster-role-binds-default-serviceaccount-rb-rbac-007-2-cluster-role-bind-default-sa,KR-R14,Gán quyền cho ServiceAccount default,alert,ClusterRoleBinding.subjects[].name|.subjects[].name,ClusterRoleBinding,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-008-1,rbac-008-1-pod-forward,KR-R05,Được exec/attach/port-forward vào pod,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-008-2,rbac-008-2-pod-forward,KR-R05,Được exec/attach/port-forward vào pod,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-008-3,rbac-008-3-pod-forward,KR-R05,Được exec/attach/port-forward vào pod,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-008-4,rbac-008-4-cluster-pod-forward,KR-R05,Được exec/attach/port-forward vào pod,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-008-5,rbac-008-5-cluster-pod-forward,KR-R05,Được exec/attach/port-forward vào pod,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-008-6,rbac-008-6-cluster-pod-forward,KR-R05,Được exec/attach/port-forward vào pod,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-009-1,rbac-009-1-role-bind-default-sa,KR-R06,Được impersonate,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-009-2,rbac-009-2-cluster-role-bind-default-sa,KR-R06,Được impersonate,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-012-1,rbac-012-1-role-disclose-info,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-012-2,rbac-012-2-role-disclose-info,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-012-3,rbac-012-3-role-disclose-info,KR-R02,Được đọc Secret,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-012-4,rbac-012-4-cluster-role-disclose-info,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-012-5,rbac-012-5-cluster-role-disclose-info,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-012-6,rbac-012-6-cluster-role-disclose-info,KR-R02,Được đọc Secret,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RBAC-013-1,rbac-013-1-role-destroy-resources,KR-R12,Được xóa hàng loạt tài nguyên,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-013-2,rbac-013-2-role-destroy-resources,KR-R12,Được xóa hàng loạt tài nguyên,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-013-3,rbac-013-3-cluster-role-destroy-resources,KR-R12,Được xóa hàng loạt tài nguyên,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-013-4,rbac-013-4-cluster-role-destroy-resources,KR-R12,Được xóa hàng loạt tài nguyên,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-014-1,rbac-014-1--destroy-events,KR-R10,Được xóa event,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-014-2,rbac-014-2--destroy-events,KR-R10,Được xóa event,alert,Role.rules[].verbs|.rules[].verbs,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-014-3,rbac-014-3-cluster--destroy-events,KR-R10,Được xóa event,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-014-4,rbac-014-4-cluster--destroy-events,KR-R10,Được xóa event,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-015-3,rbac-015-3-cluster-role-poison-dns,KR-R11,Được sửa ConfigMap hệ thống,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-015-4,rbac-015-4-cluster-role-poison-dns,KR-R11,Được sửa ConfigMap hệ thống,alert,ClusterRole.rules[].verbs|.rules[].verbs,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-021-1,rbac-021-1-pv-create,KR-R08,Được tạo PersistentVolume,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-021-4,rbac-021-4-pv-create,KR-R08,Được tạo PersistentVolume,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,MEDIUM
+kuberules-j,RBAC-022-1,rbac-022-1-role-create-netpol,KR-R13,Được sửa NetworkPolicy,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,LOW
+kuberules-j,RBAC-022-2,rbac-022-2-role-update-netpol,KR-R13,Được sửa NetworkPolicy,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,LOW
+kuberules-j,RBAC-022-3,rbac-022-3-role-patch-netpol,KR-R13,Được sửa NetworkPolicy,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,LOW
+kuberules-j,RBAC-022-4,rbac-022-4-cluster-role-create-netpol,KR-R13,Được sửa NetworkPolicy,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,LOW
+kuberules-j,RBAC-022-5,rbac-022-5-cluster-role-update-netpol,KR-R13,Được sửa NetworkPolicy,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,LOW
+kuberules-j,RBAC-022-6,rbac-022-6-cluster-role-patch-netpol,KR-R13,Được sửa NetworkPolicy,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,LOW
+kuberules-j,RBAC-023-1,rbac-023-1-role-use-proxy-subresource,KR-R09,Được truy cập nodes/proxy,alert,Role.rules[].resources|.rules[].resources,Role,kalm-benchmark,HIGH
+kuberules-j,RBAC-023-4,rbac-023-4-cluster-role-use-proxy-subresource,KR-R09,Được truy cập nodes/proxy,alert,ClusterRole.rules[].resources|.rules[].resources,ClusterRole,kalm-benchmark,HIGH
+kuberules-j,RES-002-1,res-002-1-default-memory-limits-from-namespace,KR-P18,Container không giới hạn CPU/bộ nhớ,alert,.spec.containers[].resources.limits.memory,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,RES-002-2,res-002-2-no-memory-limits,KR-P18,Container không giới hạn CPU/bộ nhớ,alert,.spec.containers[].resources.limits.memory,Deployment,kalm-benchmark-unrestricted-ns,MEDIUM
+kuberules-j,RES-004-1,res-004-1-default-cpu-limits-from-namespace,KR-P18,Container không giới hạn CPU/bộ nhớ,alert,.spec.containers[].resources.limits.cpu,Deployment,kalm-benchmark,MEDIUM
+kuberules-j,RES-004-2,res-004-2-no-cpu-limits,KR-P18,Container không giới hạn CPU/bộ nhớ,alert,.spec.containers[].resources.limits.cpu,Deployment,kalm-benchmark-unrestricted-ns,MEDIUM
+kuberules-j,,kalm-benchmark,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,,MEDIUM
+kuberules-j,RES-008-2,res-008-2-no-default-memory-limits-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-008-2-no-default-memory-limits-for-namespace,MEDIUM
+kuberules-j,PSA-003,psa-003-just-warning-about-violations-of-the-pod-security-stand,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,psa-003-just-warning-about-violations-of-the-pod-security-stand,MEDIUM
+kuberules-j,RES-008-1,res-008-1-no-default-memory-request-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-008-1-no-default-memory-request-for-namespace,MEDIUM
+kuberules-j,RES-007-0,res-007-0-no-limitrange-object-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-007-0-no-limitrange-object-for-namespace,MEDIUM
+kuberules-j,NP-001,np-001-namespace-without-network-policy,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,np-001-namespace-without-network-policy,MEDIUM
+kuberules-j,RES-007-1,res-007-1-no-default-cpu-request-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-007-1-no-default-cpu-request-for-namespace,MEDIUM
+kuberules-j,RES-009-1,res-009-1-no-resource-quota-applied-to-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-009-1-no-resource-quota-applied-to-namespace,MEDIUM
+kuberules-j,RES-007-3,res-007-3-no-cpu-limits-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-007-3-no-cpu-limits-for-namespace,MEDIUM
+kuberules-j,NS-002-2,ns-002-2-place-pod-in-kube-public,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Deployment,kube-public,MEDIUM
+kuberules-j,RES-009-2,res-009-2-no-hard-quotas-defined-in-resourcequota-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-009-2-no-hard-quotas-defined-in-resourcequota-for-namespace,MEDIUM
+kuberules-j,PSA-001,psa-001-no-pod-security-admission-label-configured,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,psa-001-no-pod-security-admission-label-configured,MEDIUM
+kuberules-j,,kalm-benchmark-unrestricted-ns,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,,MEDIUM
+kuberules-j,RES-008-3,res-008-3-no-default-memory-limits-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-008-3-no-default-memory-limits-for-namespace,MEDIUM
+kuberules-j,RES-007-2,res-007-2-no-default-cpu-limits-for-namespace,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,res-007-2-no-default-cpu-limits-for-namespace,MEDIUM
+kuberules-j,PSA-002,psa-002-using--privileged--pod-security-standard-is-insecure,KR-N01,Namespace có workload nhưng không có NetworkPolicy,alert,Namespace.metadata.name|.metadata.name,Namespace,psa-002-using--privileged--pod-security-standard-is-insecure,MEDIUM
+kuberules-j,NP-005,np-005-network-policy-refers-no-valid-workload,KR-N05,NetworkPolicy không chọn pod nào,alert,NetworkPolicy.spec.podSelector|.spec.podSelector,NetworkPolicy,np-005-network-policy-refers-no-valid-workload,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-0-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-1-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-2-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-3-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-4-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-5-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-6-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-7-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-8-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW
+kuberules-j,RBAC-017,rbac-017-too-many-roles-per-subject-rb-rbac-017-role-9-too-much,KR-R15,Một subject có từ 4 binding trở lên,alert,RoleBinding.subjects[].name|.subjects[].name,RoleBinding,kalm-benchmark,LOW

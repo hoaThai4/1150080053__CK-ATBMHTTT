@@ -1,0 +1,7 @@
+﻿Nhóm,Ví dụ cấu hình sai,Hậu quả
+Workload,"privileged, hostPID, hostIPC, hostNetwork, hostPath tới / hoặc docker.sock, thêm capability SYS_ADMIN","Thoát container, chiếm node"
+IAM (RBAC),"Role dùng *, cho đọc Secret, cho exec vào pod, impersonate, gán cluster-admin cho ServiceAccount","Đọc mọi bí mật, leo thang quyền"
+Segregation,"Namespace không có NetworkPolicy, policy cho phép tới 169.254.169.254 hoặc kubelet 10250","Di chuyển ngang, lấy khóa của máy chủ cloud"
+Admission control,"Namespace thiếu nhãn pod-security, đặt mức privileged hoặc chỉ warn/audit",Pod nguy hiểm được tạo mà không bị chặn
+Data security,"Khóa truy cập cloud trong ConfigMap, mật khẩu trong biến môi trường","Lộ bí mật qua log, qua quyền đọc ConfigMap"
+Reliability,"Thiếu giới hạn CPU/RAM, thiếu LimitRange, ResourceQuota",Từ chối dịch vụ do một pod chiếm hết tài nguyên

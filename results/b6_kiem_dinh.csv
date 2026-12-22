@@ -1,0 +1,6 @@
+a,b,delta_f1,ci_lo,ci_hi,only_a,only_b,p_mcnemar
+KubeRules-J (rule Java),KICS (tốt nhất trong bài báo),0.1097775175644029,-0.010330578512396715,0.23091881380651424,20,10,0.09873714670538902
+Mô hình gộp có học (seed 1),KICS (tốt nhất trong bài báo),0.119773519163763,0.044603033006244464,0.2090592334494772,13,2,0.00738525390625
+LAI: gộp có học + rule Java (seed 1),KICS (tốt nhất trong bài báo),0.21988272921108742,0.13031275060144343,0.3256302521008402,24,2,1.049041748046875E-5
+LAI: gộp có học + rule Java (seed 1),Gộp thô cả 10 scanner,0.0,-0.06493506493506496,0.06398976163813797,7,9,0.803619384765625
+Mô hình gộp có học (seed 1),Gộp thô KICS+Trivy+Polaris,-0.0476371951219513,-0.1013513513513512,0.0,1,8,0.0390625

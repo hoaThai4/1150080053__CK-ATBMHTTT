@@ -1,0 +1,63 @@
+===============================================================
+  BƯỚC 6 – KẾT QUẢ TỔNG HỢP (cùng bộ chấm Kalm, cùng dữ liệu)
+===============================================================
+Bảng 1. So sánh trên Kalm Benchmark (75 check gốc)
++--------------------------------------+-------+-------+-------+----------+---------+---------+-----------+----------+--------+
+| Cấu hình                             | F1    | Cov % | IAM   | Workload | Segreg. | DataSec | Admission | Cảnh báo | Đúng % |
++--------------------------------------+-------+-------+-------+----------+---------+---------+-----------+----------+--------+
+| KICS (tốt nhất trong bài báo)        | 0.661 |  49.3 | 10/19 |    18/30 |     2/7 |     1/2 |       0/3 |      416 |   22.4 |
+| Trivy                                | 0.636 |  46.7 |  8/19 |    19/30 |     2/7 |     0/2 |       0/3 |      484 |   29.1 |
+| Gộp thô KICS+Trivy+Polaris           | 0.828 |  73.3 | 15/19 |    24/30 |     4/7 |     2/2 |       0/3 |     1641 |   16.6 |
+| Gộp thô cả 10 scanner                | 0.881 |  81.3 | 15/19 |    27/30 |     4/7 |     2/2 |       0/3 |     4821 |   11.2 |
+| KubeRules-J (rule Java)              | 0.770 |  62.7 | 15/19 |    20/30 |     5/7 |     2/2 |       3/3 |      178 |   84.3 |
+| Mô hình gộp có học (seed 1)          | 0.780 |  64.0 | 14/19 |    25/30 |     2/7 |     1/2 |       0/3 |      698 |   63.6 |
+| LAI: gộp có học + rule Java (seed 1) | 0.881 |  78.7 | 17/19 |    26/30 |     5/7 |     2/2 |       3/3 |      876 |   67.8 |
+| Gộp thô 10 scanner + rule Java       | 0.944 |  90.7 | 17/19 |    27/30 |     6/7 |     2/2 |       3/3 |     4999 |   13.8 |
++--------------------------------------+-------+-------+-------+----------+---------+---------+-----------+----------+--------+
+
+Bảng 2. Độ ổn định theo seed (chia fold khác nhau)
++---------+---------------+----------+---------------+-----------+--------------+------------+
+|         | F1 gộp có học | Cảnh báo | F1 LAI        | Cov LAI % | Cảnh báo LAI | Đúng LAI % |
++---------+---------------+----------+---------------+-----------+--------------+------------+
+| Seed 1  |         0.780 |      698 |         0.881 |      78.7 |          876 |       67.8 |
+| Seed 2  |         0.800 |      717 |         0.897 |      81.3 |          895 |       67.7 |
+| Seed 3  |         0.790 |      687 |         0.881 |      78.7 |          865 |       68.9 |
+| TB ± SD | 0.790 ± 0.010 |          | 0.886 ± 0.010 |           |              |            |
++---------+---------------+----------+---------------+-----------+--------------+------------+
+
+Bảng 3. Kiểm định (bootstrap 5000 lần theo check gốc; McNemar chính xác trên check được phủ)
++-------------------------------------------------------------------------+--------+-----------------+-----------------------+-----------+
+| So sánh                                                                 | ΔF1    | KTC 95%         | Chỉ A phủ / chỉ B phủ | p McNemar |
++-------------------------------------------------------------------------+--------+-----------------+-----------------------+-----------+
+| KubeRules-J (rule Java)  vs  KICS (tốt nhất trong bài báo)              |  0.110 | [-0.010, 0.231] |               20 / 10 |    0.0987 |
+| Mô hình gộp có học (seed 1)  vs  KICS (tốt nhất trong bài báo)          |  0.120 | [0.045, 0.209]  |                13 / 2 |    0.0074 |
+| LAI: gộp có học + rule Java (seed 1)  vs  KICS (tốt nhất trong bài báo) |  0.220 | [0.130, 0.326]  |                24 / 2 | < 0.0001  |
+| LAI: gộp có học + rule Java (seed 1)  vs  Gộp thô cả 10 scanner         |  0.000 | [-0.065, 0.064] |                 7 / 9 |    0.8036 |
+| Mô hình gộp có học (seed 1)  vs  Gộp thô KICS+Trivy+Polaris             | -0.048 | [-0.101, 0.000] |                 1 / 8 |    0.0391 |
++-------------------------------------------------------------------------+--------+-----------------+-----------------------+-----------+
+LAI so với gộp thô 10 scanner: F1 0.881 vs 0.881, nhưng số cảnh báo 876 vs 4821 (giảm 5.5 lần), cảnh báo đúng 67.8% vs 11.2%
+
+Bảng 4. Phân tích lỗi – 16 check gốc LAI (seed 1) chưa phủ
++----------+---------------+----------------------------------------------------+------------------------------------------------+
+| Check    | Nhóm          | Tên                                                | Lý do                                          |
++----------+---------------+----------------------------------------------------+------------------------------------------------+
+| NP-001   | Segregation   | Namespace Without Network Policy                   | mô hình gộp loại bỏ (có công cụ phủ)           |
+| NP-003   | Segregation   | Network Policy Allows Access To Cloud Metadata Api | có cảnh báo trên đối tượng nhưng sai đường dẫn |
+| POD-012  | Workload      | Pod Uses Hostaliases To Modify Its  Etc Hosts      | không công cụ nào cảnh báo                     |
+| POD-013  | Workload      | Deprecate Serviceaccount Field Used                | không công cụ nào cảnh báo                     |
+| POD-024  | Workload      | Usage Of Bin Bash In Container                     | không công cụ nào cảnh báo                     |
+| POD-045  | Vulnerability | Pod Contains Cve 2021 25741                        | mô hình gộp loại bỏ (có công cụ phủ)           |
+| RBAC-004 | IAM           | Role Creates Pods                                  | không công cụ nào cảnh báo                     |
+| RBAC-016 | IAM           | Serviceaccount Without Binding                     | có cảnh báo trên đối tượng nhưng sai đường dẫn |
+| REL-003  | Reliability   | No Priorityclass                                   | mô hình gộp loại bỏ (có công cụ phủ)           |
+| REL-004  | Reliability   | No Nodeselector Or Nodeaffinity Specified          | mô hình gộp loại bỏ (có công cụ phủ)           |
+| RES-005  | Reliability   | Default Ephemeral Storage Requests From Namespace  | mô hình gộp loại bỏ (có công cụ phủ)           |
+| RES-006  | Reliability   | Default Ephemeral Storage Limits From Namespace    | mô hình gộp loại bỏ (có công cụ phủ)           |
+| RES-007  | Reliability   | No Limitrange Object For Namespace                 | mô hình gộp loại bỏ (có công cụ phủ)           |
+| RES-008  | Reliability   | No Default Memory Request For Namespace            | có cảnh báo trên đối tượng nhưng sai đường dẫn |
+| RES-009  | Reliability   | No Resource Quota Applied To Namespace             | mô hình gộp loại bỏ (có công cụ phủ)           |
+| WL-001   | Workload      | Unmanaged Pods Are Discouraged                     | mô hình gộp loại bỏ (có công cụ phủ)           |
++----------+---------------+----------------------------------------------------+------------------------------------------------+
+Tổng hợp lý do: {có cảnh báo trên đối tượng nhưng sai đường dẫn=3, không công cụ nào cảnh báo=4, mô hình gộp loại bỏ (có công cụ phủ)=9}
+
+Bộ nhớ JVM đang dùng: 73 MB. Chi phí chi tiết: b3_rules_summary.csv (quét), b4_meta.csv (huấn luyện), b5_admission.csv (độ trễ webhook).

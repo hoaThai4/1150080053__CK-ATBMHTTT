@@ -1,0 +1,7 @@
+﻿Thành phần,Thông tin
+Ngôn ngữ,"Java 17 trở lên, không dùng thư viện ngoài"
+Phần cứng,"CPU 2 nhân, không cần GPU"
+Bộ nhớ,JVM dùng khoảng 80 MB khi chạy bước 6
+Dữ liệu,"data/raw: Kalm Benchmark, kết quả 10 công cụ, Kubernetes Goat; data/MANIFEST.sha256"
+Kết quả,results/: file CSV và log của từng bước
+Seed,"1, 2, 3 (cố định, chạy lại cho cùng kết quả)"

@@ -1,0 +1,5 @@
+# Giữ nguyên từng byte dữ liệu để khớp data/MANIFEST.sha256
+data/** -text
+*.sh text eol=lf
+*.bat text eol=crlf
+*.png binary

@@ -1,0 +1,5 @@
+﻿RQ,Kết quả
+RQ1,"Công cụ tốt nhất (KICS) đạt F1 0,661, phủ 49,3% check gốc; tỉ lệ cảnh báo đúng của các công cụ từ 3,4% đến 50,5%."
+RQ2,"KubeRules-J phủ 7 check không công cụ nào phủ, đạt F1 0,770 với 84,3% cảnh báo đúng và recall 29/29 trên Goat."
+RQ3,"Mô hình gộp đạt F1 0,790 ± 0,010 (p = 0,007 so với KICS); LAI đạt 0,886 ± 0,010, ngang gộp thô 10 công cụ nhưng ít hơn 5,5 lần cảnh báo."
+RQ4,"Webhook chặn 45,4% file High/Critical (PSA baseline 22,2%), chặn nhầm 0/32, độ trễ p50 1,46 ms; tự sửa không sinh lỗi mới."

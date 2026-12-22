@@ -1,0 +1,11 @@
+﻿Công cụ,Phiên bản,Đặc điểm chính
+KICS,2.1.14,"Quét hạ tầng dạng mã, bộ luật lớn viết bằng Rego"
+Trivy,0.68.2,"Quét image và cấu hình, luật dựa trên các chuẩn phổ biến"
+Checkov,3.2.487,"Quét hạ tầng dạng mã, luật viết bằng Python"
+Polaris,10.1.1,"Kiểm tra thực hành tốt cho workload, có chế độ webhook"
+Kubescape,3.0.42,"Đánh giá theo NSA, MITRE và các khung kiểm soát"
+Terrascan,1.19.9,Quét hạ tầng dạng mã theo chính sách Rego
+KubeLinter,0.7.6,Linter cho manifest và Helm chart
+Snyk,1.1297.0,Quét cấu hình như một phần của nền tảng bảo mật
+kube-score,1.20.0,Chấm điểm workload theo thực hành tốt
+Kubesec,2.12.0,Chấm điểm rủi ro bảo mật cho pod

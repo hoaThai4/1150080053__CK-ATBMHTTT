@@ -1,0 +1,10 @@
+﻿Lỗi,Phép sửa
+privileged: true,Đặt privileged: false
+"hostPID, hostIPC, hostNetwork, hostPort",Xóa các trường này
+allowPrivilegeEscalation chưa đặt,Đặt false
+Capability chưa drop,capabilities.drop: [ALL]
+Chạy với root,runAsNonRoot: true; runAsUser 0 đổi thành 10001
+Không có seccomp,seccompProfile: RuntimeDefault
+Root filesystem ghi được,readOnlyRootFilesystem: true
+Tự mount token,automountServiceAccountToken: false
+Thiếu giới hạn tài nguyên,"limits: cpu 500m, memory 256Mi"

@@ -1,0 +1,9 @@
+﻿Lớp,Vai trò
+"Yaml, Json","Bộ đọc và ghi YAML, JSON tự viết; hỗ trợ nhiều document, block scalar, flow style"
+"Data, Util","Nạp dữ liệu, đọc ghi CSV, tính SHA-256, hàm thống kê, in bảng"
+Scorer,"Bộ chấm theo quy tắc Kalm: so khớp mã check và đường dẫn, gộp theo check gốc"
+"Rules, K8s","46 rule KubeRules-J, phân tích đồ thị tài nguyên, hàm hỗ trợ đọc pod spec"
+MetaModel,"Mô hình gộp: đặc trưng, hồi quy logistic, chia fold theo nhóm, chọn ngưỡng"
+"Admission, Remediate",Webhook HTTP nhận AdmissionReview; tự sửa theo PSS restricted
+Buoc1 … Buoc7,"Bảy bước chạy, mỗi bước in bảng kết quả và ghi CSV vào results/"
+KiemThu,"40 kiểm thử unit, integration và negative"

@@ -1,0 +1,4 @@
+﻿Mức,Ý nghĩa,Một số kiểm tra
+privileged,"Không hạn chế, dành cho thành phần hệ thống tin cậy",Không có
+baseline,"Chặn các cách leo thang quyền đã biết, vẫn chạy được đa số ứng dụng","Cấm privileged, hostPID/IPC/Network, hostPath, hostPort, capability ngoài danh sách cho phép"
+restricted,"Theo nguyên tắc gia cố tốt nhất, có thể phải sửa ứng dụng","Thêm: runAsNonRoot, allowPrivilegeEscalation=false, drop ALL capability, seccomp RuntimeDefault"

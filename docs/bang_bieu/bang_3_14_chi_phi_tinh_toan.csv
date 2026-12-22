@@ -1,0 +1,6 @@
+﻿Thành phần,Chi phí
+Quét 445 đối tượng bằng KubeRules-J,"Trung vị 9,3 ms (khoảng 0,02 ms mỗi đối tượng)"
+"Huấn luyện và đánh giá mô hình gộp, 1 seed","Khoảng 2,3 s (mô hình đầy đủ); 0,7 s khi bỏ token"
+"Webhook, mỗi yêu cầu","p50 1,46 ms; p95 4,39 ms"
+Bộ nhớ JVM ở bước 6,Khoảng 80 MB
+Chạy toàn bộ 7 bước và kiểm thử,Khoảng 1 phút

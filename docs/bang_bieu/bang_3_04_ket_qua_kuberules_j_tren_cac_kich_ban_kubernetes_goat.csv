@@ -1,0 +1,12 @@
+﻿Kịch bản,Phát hiện
+insecure-rbac (cluster-admin cho ServiceAccount),1/1
+scenario-2 DIND exploitation,5/5
+scenario-4 Container escape,5/5
+scenario-5 Docker CIS benchmarks,8/8
+scenario-6 Kubernetes CIS benchmarks,4/4
+scenario-8 NodePort exposed services,1/1
+scenario-9 Helm tiller,1/1
+scenario-11 Namespaces bypass,1/1
+scenario-13 DoS Memory/CPU,1/1
+scenario-16 RBAC least privileges,2/2
+Tổng (recall),29/29

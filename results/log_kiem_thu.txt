@@ -1,0 +1,51 @@
+============================================================
+  KIỂM THỬ – unit / integration / negative
+============================================================
+[YAML]
+  PASS  mapping, sequence, flow, comment
+  PASS  block scalar | và >-
+  PASS  nhiều document và --- đầu file
+  PASS  kiểu dữ liệu: bool, null, số, chuỗi số có nháy
+  PASS  sequence cùng mức thụt lề với khóa
+  PASS  ghi YAML rồi đọc lại giữ nguyên cấu trúc
+  PASS  đọc được toàn bộ 241 manifest Kalm (445 đối tượng)
+  PASS  đọc được 16 file Goat (35 đối tượng)
+  PASS  NEGATIVE: YAML thiếu dấu ':' báo lỗi có số dòng
+  PASS  NEGATIVE: file rỗng / chỉ chú thích → 0 document
+[JSON]
+  PASS  parse/write khứ hồi, escape unicode
+  PASS  NEGATIVE: JSON hỏng báo lỗi
+[Bộ chấm Kalm]
+  PASS  pathsMatch: phương án tách '|'
+  PASS  tái hiện bản Python tham chiếu: KICS F1 0.661, cov 0.493
+  PASS  tái hiện bản Python tham chiếu: gộp 10 scanner F1 0.881
+  PASS  75 check gốc, 229 biến thể
+  PASS  NEGATIVE: tập cảnh báo rỗng → F1 0, coverage 0
+  PASS  cảnh báo đúng check sai đường dẫn không được tính
+[KubeRules-J]
+  PASS  pod an toàn: không có finding cấp đối tượng nào
+  PASS  privileged + hostPID + docker.sock
+  PASS  runAsUser 0 ở container ghi đè pod
+  PASS  capability: NET_BIND_SERVICE được phép, SYS_ADMIN bị bắt
+  PASS  RBAC: wildcard, secrets, exec, impersonate
+  PASS  RBAC: binding cluster-admin cho ServiceAccount default
+  PASS  NetworkPolicy: metadata API, kubelet, một chiều
+  PASS  ipBlock có except 169.254.169.254/32 thì không báo
+  PASS  đồ thị: namespace có workload mà không có NetworkPolicy
+  PASS  đồ thị: ServiceAccount automount=false được pod thừa kế
+  PASS  PSA: thiếu nhãn / privileged
+  PASS  bí mật trong env theo tên, bỏ qua secretKeyRef
+  PASS  Goat: bắt đủ 29/29 lỗ hổng có chủ đích
+[Mô hình gộp có học]
+  PASS  chia fold theo nhóm: một check gốc chỉ ở một fold
+  PASS  nhãn cấp cảnh báo: 542 / 4821 khớp lỗi thật
+  PASS  target encoding chỉ dùng phần train (fold kiểm tra không có trong prior)
+  PASS  xác suất dự đoán nằm trong (0,1) và tách được hai lớp (AUC > 0.8)
+[Admission & sửa lỗi]
+  PASS  webhook HTTP: từ chối pod privileged, cho phép pod an toàn, uid khớp
+  PASS  NEGATIVE: AdmissionReview thiếu request.object → lỗi 400
+  PASS  tự sửa: privileged/hostPID/root được sửa, không sinh lỗi mới
+  PASS  tự sửa không đụng vào bản gốc (deep copy)
+  PASS  dữ liệu khớp manifest SHA-256
+
+Kết quả: 40 PASS, 0 FAIL

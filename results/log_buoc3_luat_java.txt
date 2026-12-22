@@ -1,0 +1,31 @@
+==================================================================================
+  BƯỚC 3 – KUBERULES-J: 46 rule policy-as-code (CIS, PSS, NSA, MS Threat Matrix)
+==================================================================================
++-----------------------------+-------+-------+-------+----------+---------+---------+-----------+----------+--------+
+| Cấu hình                    | F1    | Cov % | IAM   | Workload | Segreg. | DataSec | Admission | Cảnh báo | Đúng % |
++-----------------------------+-------+-------+-------+----------+---------+---------+-----------+----------+--------+
+| KICS (scanner đơn tốt nhất) | 0.661 |  49.3 | 10/19 |    18/30 |     2/7 |     1/2 |       0/3 |      416 |   22.4 |
+| Gộp cả 10 scanner           | 0.881 |  81.3 | 15/19 |    27/30 |     4/7 |     2/2 |       0/3 |     4821 |   11.2 |
+| KubeRules-J (nhóm)          | 0.770 |  62.7 | 15/19 |    20/30 |     5/7 |     2/2 |       3/3 |      178 |   84.3 |
++-----------------------------+-------+-------+-------+----------+---------+---------+-----------+----------+--------+
+Check gốc chỉ KubeRules-J phủ (không scanner nào trong 10 phủ): [NP-002, NP-004, PSA-001, PSA-002, PSA-003, RBAC-014, RBAC-017]
+Thời gian quét 445 đối tượng: trung vị 7.9 ms (0.018 ms/đối tượng)
+
+KIỂM TRA NGOÀI – Kubernetes Goat (nhãn gắn trước từ tài liệu kịch bản):
++--------------------------------------------------+-----------+
+| Kịch bản Goat                                    | Phát hiện |
++--------------------------------------------------+-----------+
+| insecure-rbac (cluster-admin cho ServiceAccount) |       1/1 |
+| scenario-11 Namespaces bypass                    |       1/1 |
+| scenario-13 DoS Memory/CPU                       |       1/1 |
+| scenario-16 RBAC least privileges                |       2/2 |
+| scenario-2 DIND exploitation                     |       5/5 |
+| scenario-4 Container escape                      |       5/5 |
+| scenario-5 Docker CIS benchmarks                 |       8/8 |
+| scenario-6 Kubernetes CIS benchmarks             |       4/4 |
+| scenario-8 NodePort exposed services             |       1/1 |
+| scenario-9 Helm tiller                           |       1/1 |
+| TỔNG (recall)                                    |     29/29 |
++--------------------------------------------------+-----------+
+Goat: 209 finding trên 35 đối tượng (6.0/đối tượng); HIGH: 45, trong đó 0 nằm ở đối tượng không có lỗ hổng chủ đích
+Phân bố mức: {LOW=74, MEDIUM=90, HIGH=45} – LOW/MEDIUM phần lớn là thiếu hardening (seccomp, readOnlyRootFilesystem, limits).

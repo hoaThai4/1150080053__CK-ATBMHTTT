@@ -1,0 +1,5 @@
+﻿Mã,Câu hỏi nghiên cứu
+RQ1,"Trên Kalm Benchmark, 10 công cụ quét hiện có phủ được bao nhiêu loại lỗi và phát ra bao nhiêu cảnh báo nhiễu?"
+RQ2,"Bộ rule KubeRules-J có phủ được những vùng mà các công cụ bỏ trống (RBAC, NetworkPolicy, nhãn Pod Security) không?"
+RQ3,Mô hình gộp có học có giữ được độ phủ của việc gộp nhiều công cụ mà giảm đáng kể cảnh báo nhiễu không?
+RQ4,"Admission webhook chặn được bao nhiêu cấu hình nghiêm trọng, chặn nhầm bao nhiêu cấu hình an toàn và chậm bao nhiêu?"

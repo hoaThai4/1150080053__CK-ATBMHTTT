@@ -1,0 +1,6 @@
+﻿Nhóm đặc trưng,Mô tả,Số chiều
+Độ tin cậy,"Tỉ lệ đúng của mã rule và của công cụ trên phần huấn luyện, làm trơn về tỉ lệ chung với trọng số 2",2
+Đồng thuận,"Số công cụ khác cùng báo trên đối tượng, số công cụ cùng báo đúng đường dẫn",2
+Công cụ,One-hot tên công cụ,10
+Token,"Băm các từ trong tên rule, đường dẫn YAML và loại tài nguyên vào vector",512
+Hệ số chặn,Hằng số 1,1

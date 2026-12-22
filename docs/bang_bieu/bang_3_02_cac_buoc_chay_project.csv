@@ -1,0 +1,11 @@
+﻿Bước,Lệnh,Công việc,Thời gian
+0,bien_dich.bat,Biên dịch mã nguồn vào out/classes,vài giây
+1,buoc1_du_lieu.bat,"Kiểm tra SHA-256, thống kê dữ liệu",1 s
+2,buoc2_scanner.bat,Chấm 10 công cụ (baseline),2 s
+3,buoc3_luat_java.bat,KubeRules-J trên Kalm và Goat,2 s
+4,buoc4_mo_hinh_gop.bat,"Mô hình gộp, 3 seed, ablation",khoảng 40 s
+5,buoc5_admission.bat,"Webhook, PSA baseline, tự sửa",3 s
+6,buoc6_ket_qua.bat,"Tổng hợp, kiểm định, phân tích lỗi",2 s
+7,buoc7_demo.bat [file],Quét một file YAML bất kỳ,1 s
+8,kiem_thu.bat,40 kiểm thử tự động,10 s
+–,chay_tat_ca.bat,Chạy lần lượt toàn bộ các bước,khoảng 1 phút

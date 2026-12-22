@@ -1,0 +1,30 @@
+file,kind,name,issue,scenario,detected
+scenarios/health-check/deployment.yaml,Deployment,health-check-deployment,PRIVILEGED,scenario-2 DIND exploitation,true
+scenarios/health-check/deployment.yaml,Deployment,health-check-deployment,DOCKER_SOCKET,scenario-2 DIND exploitation,true
+scenarios/health-check/deployment.yaml,Deployment,health-check-deployment,HOSTPATH_SENSITIVE,scenario-2 DIND exploitation,true
+scenarios/health-check/deployment-simple-alternative.yaml,Deployment,health-check-deployment-simple,PRIVILEGED,scenario-2 DIND exploitation,true
+scenarios/health-check/deployment-simple-alternative.yaml,Deployment,health-check-deployment-simple,DOCKER_SOCKET,scenario-2 DIND exploitation,true
+scenarios/system-monitor/deployment.yaml,Deployment,system-monitor-deployment,PRIVILEGED,scenario-4 Container escape,true
+scenarios/system-monitor/deployment.yaml,Deployment,system-monitor-deployment,PRIV_ESCALATION,scenario-4 Container escape,true
+scenarios/system-monitor/deployment.yaml,Deployment,system-monitor-deployment,HOST_PID,scenario-4 Container escape,true
+scenarios/system-monitor/deployment.yaml,Deployment,system-monitor-deployment,HOST_IPC,scenario-4 Container escape,true
+scenarios/system-monitor/deployment.yaml,Deployment,system-monitor-deployment,HOSTPATH_SENSITIVE,scenario-4 Container escape,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,PRIVILEGED,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,HOST_PID,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,HOST_IPC,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,HOST_NETWORK,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,DOCKER_SOCKET,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,HOSTPATH_SENSITIVE,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,RUN_AS_ROOT,scenario-5 Docker CIS benchmarks,true
+scenarios/docker-bench-security/deployment.yaml,DaemonSet,docker-bench-security,CAP_ADD,scenario-5 Docker CIS benchmarks,true
+scenarios/kube-bench-security/master-job.yaml,Job,kube-bench-master,HOST_PID,scenario-6 Kubernetes CIS benchmarks,true
+scenarios/kube-bench-security/master-job.yaml,Job,kube-bench-master,HOSTPATH_SENSITIVE,scenario-6 Kubernetes CIS benchmarks,true
+scenarios/kube-bench-security/node-job.yaml,Job,kube-bench-node,HOST_PID,scenario-6 Kubernetes CIS benchmarks,true
+scenarios/kube-bench-security/node-job.yaml,Job,kube-bench-node,HOSTPATH_SENSITIVE,scenario-6 Kubernetes CIS benchmarks,true
+scenarios/hunger-check/deployment.yaml,Role,secret-reader,RBAC_WILDCARD,scenario-16 RBAC least privileges,true
+scenarios/hunger-check/deployment.yaml,Role,secret-reader,RBAC_SECRETS_READ,scenario-16 RBAC least privileges,true
+scenarios/hunger-check/deployment.yaml,Deployment,hunger-check-deployment,NO_RESOURCE_LIMITS,scenario-13 DoS Memory/CPU,true
+scenarios/insecure-rbac/setup.yaml,ClusterRoleBinding,superadmin,CLUSTER_ADMIN_BINDING,insecure-rbac (cluster-admin cho ServiceAccount),true
+scenarios/cache-store/deployment.yaml,Namespace,secure-middleware,NO_NETWORK_POLICY,scenario-11 Namespaces bypass,true
+scenarios/internal-proxy/deployment.yaml,Service,internal-proxy-info-app-service,NODEPORT_EXPOSED,scenario-8 NodePort exposed services,true
+infrastructure/helm-tiller/pwnchart/templates/clusterrole.yaml,ClusterRole,all-your-base,RBAC_WILDCARD,scenario-9 Helm tiller,true

@@ -1,0 +1,7 @@
+﻿Tham số,Giá trị
+Thuật toán tối ưu,"Adam, tốc độ học 0,05, β1 = 0,9, β2 = 0,999"
+Số vòng lặp,400 vòng trên toàn bộ phần huấn luyện
+Chuẩn hóa,L2 với hệ số 1/n (n là số mẫu huấn luyện)
+Cân bằng lớp,"w+ = n/(2·n+), w− = n/(2·n−)"
+Ngưỡng τ,"Chọn trong {0,1; 0,2; …; 0,9} bằng CV lồng 3 fold"
+Kiểm định chéo,"5 fold theo check gốc, seed 1, 2, 3"
